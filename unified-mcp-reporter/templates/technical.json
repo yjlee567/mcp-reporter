@@ -1,0 +1,52 @@
+{
+  "id": "technical",
+  "name": "기술 분석형",
+  "description": "기술팀을 위한 상세한 데이터 분석 보고서",
+  "suitable_for": ["기술 분석", "데이터 엔지니어링", "상세 통계"],
+  "sections": [
+    {
+      "heading": "데이터 개요",
+      "level": 1,
+      "required": true,
+      "description": "데이터 소스, 수집 기간, 데이터 품질을 서술합니다."
+    },
+    {
+      "heading": "데이터 통계",
+      "level": 1,
+      "required": true,
+      "description": "기본 통계량(평균, 중앙값, 표준편차 등)을 표로 제시합니다.",
+      "include_table": true
+    },
+    {
+      "heading": "분포 분석",
+      "level": 1,
+      "required": true,
+      "description": "데이터 분포와 패턴을 상세히 분석합니다.",
+      "include_table": true
+    },
+    {
+      "heading": "이상치 탐지",
+      "level": 1,
+      "required": false,
+      "description": "이상값과 예외 케이스를 식별하고 분석합니다."
+    },
+    {
+      "heading": "상관관계 분석",
+      "level": 1,
+      "required": false,
+      "description": "변수 간 상관관계와 의존성을 분석합니다."
+    },
+    {
+      "heading": "기술적 인사이트",
+      "level": 1,
+      "required": true,
+      "description": "기술적 관점에서의 발견사항과 개선 방향을 제시합니다."
+    },
+    {
+      "heading": "결론 및 제언",
+      "level": 1,
+      "required": true,
+      "description": "분석 결과를 요약하고 기술적 제언을 제시합니다."
+    }
+  ]
+}

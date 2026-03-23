@@ -1,0 +1,20 @@
+Metadata-Version: 2.4
+Name: mcp-reporter-api
+Version: 1.0.0
+Summary: FastAPI backend connecting Web and MCP server with LangChain conversation management
+Requires-Python: >=3.11
+Requires-Dist: fastapi>=0.104.0
+Requires-Dist: uvicorn>=0.23.0
+Requires-Dist: websockets>=12.0
+Requires-Dist: python-dotenv>=1.0.0
+Requires-Dist: mcp>=0.9.0
+Requires-Dist: langchain>=0.1.0
+Requires-Dist: langchain-community>=0.0.20
+Requires-Dist: langchain-anthropic>=0.1.0
+Requires-Dist: langchain-openai>=0.0.5
+Requires-Dist: langchain-google-genai>=0.0.5
+Requires-Dist: python-docx>=1.1.0
+Requires-Dist: openpyxl>=3.1.0
+Requires-Dist: reportlab>=4.0.0
+Requires-Dist: matplotlib>=3.7.0
+Requires-Dist: requests>=2.31.0

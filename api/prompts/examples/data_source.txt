@@ -1,0 +1,189 @@
+입력: "할일 보고서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_todos", "params": {{}}}}],
+    "topic": "할일 보고서"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "할일 보고서를 텍스트만으로 pdf로 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_todos", "params": {{}}}}],
+    "topic": "할일 보고서",
+    "format": "pdf",
+    "custom_config": {{
+      "style": "detailed",
+      "base_template": "default",
+      "special_instructions": "텍스트만"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "할일 보고서를 인사이트 섹션 추가해서 워드로 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_todos", "params": {{}}}}],
+    "topic": "할일 보고서",
+    "format": "docx",
+    "custom_config": {{
+      "sections": ["인사이트"],
+      "mode": "append",
+      "position": "after",
+      "anchor": "상세분석",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "경영진 요약형 템플릿으로 상품 보고서 pdf로 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_products", "params": {{}}}}],
+    "topic": "상품 보고서",
+    "template": "executive",
+    "format": "pdf"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "할일 보고서를 결론만 넣어서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_todos", "params": {{}}}}],
+    "topic": "할일 보고서",
+    "custom_config": {{
+      "sections": ["결론"],
+      "mode": "replace",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "사용자 데이터로 인사이트만 포함해서 보고서 작성해줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_users", "params": {{}}}}],
+    "topic": "사용자 데이터 보고서",
+    "custom_config": {{
+      "sections": ["인사이트"],
+      "mode": "replace",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "이번주 CPU 사용량 레포트 작성해줘"
+출력:
+{{
+  "slots": {{
+    "topic": "CPU 사용량 레포트"
+  }},
+  "intent": "ask_for_info",
+  "needs_clarification": true,
+  "clarification_question": "죄송합니다. CPU 사용량 데이터를 수집할 수 있는 플러그인이 없습니다. 현재 사용 가능한 데이터 소스는 다음과 같습니다:\n{available_data_sources_description}\n\n다른 데이터로 보고서를 작성해드릴까요?"
+}}
+
+입력: "상품 데이터로 문서형 보고서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_products", "params": {{}}}}],
+    "topic": "상품 데이터 보고서",
+    "report_type": "document"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "할일 가이드 문서 작성해줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_todos", "params": {{}}}}],
+    "topic": "할일 가이드",
+    "report_type": "document"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "사용자 데이터 분석 보고서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_users", "params": {{}}}}],
+    "topic": "사용자 데이터 분석 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "현재 인기 도서 보고서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_trending_books", "params": {{"period": "weekly"}}}}],
+    "topic": "현재 인기 도서 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "이번 주 많이 읽힌 책 보고서"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_trending_books", "params": {{"period": "weekly"}}}}],
+    "topic": "이번 주 많이 읽힌 책 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "현재 대출이 많은 책 보고서"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_trending_books", "params": {{"period": "daily"}}}}],
+    "topic": "현재 대출이 많은 책 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "올해 가장 많이 읽힌 책 보고서"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_trending_books", "params": {{"period": "yearly"}}}}],
+    "topic": "올해 가장 많이 읽힌 책 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}

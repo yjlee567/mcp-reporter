@@ -1,0 +1,33 @@
+아래 데이터를 기반으로 보고서의 특정 섹션 내용만 작성해주세요.
+
+데이터:
+{data}
+
+보고서 제목: {title}
+보고서 유형: {report_type}
+
+## 작성할 섹션 정보
+- 섹션 제목: {section_heading}
+- 섹션 설명: {section_description}
+- 전체 보고서 요약: {report_summary}
+
+## 이전 섹션 제목 목록 (맥락 참고용)
+{previous_sections}
+
+## 응답 형식 (반드시 JSON만 출력)
+
+{section_json_schema}
+
+주의사항:
+- 순수 JSON만 반환하세요 (마크다운 코드블록 없이)
+- 이 섹션의 내용만 작성하세요 (다른 섹션 내용 포함 금지)
+- 이전 섹션과 내용이 중복되지 않도록 하세요
+- 데이터에서 실제로 분석 가능한 내용만 작성하세요
+- 보고서 유형이 "document"인 경우:
+  - children 배열에 level 2 하위 섹션을 2~4개 추가하세요
+  - charts 배열은 빈 배열([])로 설정하세요
+  - 표 데이터가 필요하면 tables 배열에 추가하고 elements에 {{"type": "table", "index": N}}을 배치하세요
+  - content나 elements의 text 안에 마크다운 테이블(| |)을 직접 작성하지 마세요
+- 보고서 유형이 "analytical"인 경우:
+  - 수치 데이터가 있으면 charts, tables를 적극 활용하세요
+  - children은 빈 배열([])로 설정하세요

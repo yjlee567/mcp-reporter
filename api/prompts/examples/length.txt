@@ -1,0 +1,100 @@
+입력: "짧게 만들어줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "length": {{
+        "scope": "global",
+        "style": "summary"
+      }}
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "자세하게 만들어줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "length": {{
+        "scope": "global",
+        "style": "detailed"
+      }}
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "500자 내외로 만들어줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "length": {{
+        "scope": "global",
+        "max_chars": 500
+      }}
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "섹션당 2문단으로 만들어줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "length": {{
+        "scope": "global",
+        "paragraphs_per_section": 2
+      }}
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론만 500자 이상으로 적어줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "length": {{
+        "scope": "section",
+        "section_lengths": [
+          {{
+            "target": "결론",
+            "min_chars": 500
+          }}
+        ]
+      }}
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론은 3문단, 나머지는 1문단으로"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "length": {{
+        "scope": "mixed",
+        "paragraphs_per_section": 1,
+        "section_lengths": [
+          {{
+            "target": "결론",
+            "paragraphs": 3
+          }}
+        ]
+      }}
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}

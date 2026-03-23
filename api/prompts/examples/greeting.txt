@@ -1,0 +1,8 @@
+입력: "안녕하세요"
+출력:
+{{
+  "slots": {{}},
+  "intent": "greeting",
+  "needs_clarification": false,
+  "clarification_question": "안녕하세요! 보고서 생성을 도와드리겠습니다. 어떤 데이터를 분석할까요?"
+}}

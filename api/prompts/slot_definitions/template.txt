@@ -1,0 +1,6 @@
+### 2. template (템플릿)
+- 값: {template_values} | null
+- 명시적으로 언급한 경우만 채움
+- 예: "경영진 요약형" → executive, "기술 분석형" → technical
+- 템플릿 선택 대기 중에는 숫자나 템플릿 이름을 template 슬롯으로 해석
+- 언급 없으면 null

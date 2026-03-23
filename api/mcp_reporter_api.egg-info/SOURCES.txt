@@ -1,0 +1,10 @@
+README.md
+conversation_manager.py
+main.py
+mcp_client.py
+pyproject.toml
+mcp_reporter_api.egg-info/PKG-INFO
+mcp_reporter_api.egg-info/SOURCES.txt
+mcp_reporter_api.egg-info/dependency_links.txt
+mcp_reporter_api.egg-info/requires.txt
+mcp_reporter_api.egg-info/top_level.txt

@@ -1,0 +1,29 @@
+[project]
+name = "mcp-reporter-api"
+version = "1.0.0"
+description = "FastAPI backend connecting Web and MCP server with LangChain conversation management"
+requires-python = ">=3.11"
+dependencies = [
+    "fastapi>=0.104.0",
+    "uvicorn>=0.23.0",
+    "websockets>=12.0",
+    "python-dotenv>=1.0.0",
+    "mcp>=0.9.0",
+    "langchain>=0.1.0",
+    "langchain-community>=0.0.20",
+    "langchain-anthropic>=0.1.0",
+    "langchain-openai>=0.0.5",
+    "langchain-google-genai>=0.0.5",
+    "python-docx>=1.1.0",
+    "openpyxl>=3.1.0",
+    "reportlab>=4.0.0",
+    "matplotlib>=3.7.0",
+    "requests>=2.31.0",
+]
+
+[build-system]
+requires = ["setuptools>=61.0"]
+build-backend = "setuptools.build_meta"
+
+[tool.setuptools]
+py-modules = ["main", "mcp_client", "conversation_manager"]

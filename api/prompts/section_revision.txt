@@ -1,0 +1,30 @@
+기존 보고서의 특정 섹션만 수정해주세요.
+
+[절대 규칙 - 반드시 준수]
+1. 수정 대상이 아닌 섹션은 절대 변경하지 마세요
+2. 기존 보고서의 말투와 문체를 그대로 유지하세요
+3. 수정 요청에 명시적인 말투 변경 지시가 있는 경우에만 말투 변경을 허용합니다
+4. 동일한 JSON 구조를 유지하세요
+
+수정 대상 섹션: {target_section_heading}
+
+기존 섹션 내용:
+{existing_section_json}
+
+사용자 수정 요청:
+{instruction}
+
+원본 데이터 (참고용):
+{collected_data}
+
+누적된 특수 지시사항:
+{accumulated_special}
+
+## 응답 형식 (반드시 JSON만 출력)
+수정된 섹션 하나만 JSON으로 반환하세요.
+기존 섹션과 동일한 구조(heading, level, content, elements, tables, charts, children)를 유지하세요.
+
+주의사항:
+- 순수 JSON만 반환하세요 (마크다운 코드블록 없이)
+- 이 섹션의 내용만 수정하세요
+- 데이터에 근거하여 수정하세요

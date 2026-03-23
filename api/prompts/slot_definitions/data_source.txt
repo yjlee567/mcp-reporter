@@ -1,0 +1,31 @@
+### 1. data_source (데이터 소스)
+- 값: 배열 형태로 반환 (단일 호출도 배열)
+- 사용 가능한 Tool: {data_source_values}
+- Tool 설명 및 파라미터:
+{data_source_description}
+
+#### 파라미터 키 규칙 (중요)
+- params에는 반드시 위 Tool 설명의 params에 명시된 정확한 키 이름을 사용하세요
+- 예: name_or_id가 정의된 Tool에 "name"이나 "id"가 아닌 "name_or_id"를 사용
+- 예: work_id가 정의된 Tool에 "id"가 아닌 "work_id"를 사용
+
+#### 단일 호출 형식
+[{{"tool": "get_products", "params": {{}}}}]
+
+#### 멀티스텝 형식 (체이닝)
+[
+  {{"tool": "get_hn_top_stories", "params": {{}}, "extract": "items[0].id"}},
+  {{"tool": "get_hn_item_detail", "params": {{"item_id": "{{step1.extract}}"}}}},
+]
+- extract: 이전 단계 결과에서 다음 단계 params에 주입할 값의 경로 (JSONPath 형식)
+- 다음 단계의 params에서 {{stepN.extract}} 로 참조 (N은 1부터 시작하는 단계 번호)
+- 멀티스텝이 필요 없는 단일 호출은 extract 필드 생략
+- 멀티스텝 구성은 사용자 요청에 따라 동적으로 판단하세요
+
+#### limit 파라미터 규칙
+- 사용자가 limit(개수)를 명시하지 않은 보고서 생성 요청에서는 params에 limit을 포함하지 마세요 (Tool의 기본값이 보고서 생성에 최적화되어 있음)
+- 사용자가 "10개만", "상위 5개" 등 명시적으로 개수를 지정한 경우에만 params에 limit을 포함하세요
+
+#### Tool 선택 우선순위 규칙
+- 현재/최근 인기, 트렌딩, 대출이 많은, 많이 읽히는 등 시간 기반 인기도를 묻는 요청에는 get_trending_books를 우선 사용하세요 (search_books 대신)
+- 특정 검색어로 도서를 찾는 요청에만 search_books를 사용하세요

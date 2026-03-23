@@ -1,0 +1,98 @@
+입력: "핵심요약을 제일 앞에 배치해줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "sections": ["핵심요약"],
+      "mode": "append",
+      "position": "start",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론 뒤에 인사이트 추가해줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "sections": ["인사이트"],
+      "mode": "append",
+      "position": "after",
+      "anchor": "결론",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론 앞에 리스크 분석 넣어줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "sections": ["리스크 분석"],
+      "mode": "append",
+      "position": "before",
+      "anchor": "결론",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "2번째에 요약 넣어줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "sections": ["요약"],
+      "mode": "append",
+      "position": "index",
+      "index": 1,
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "핵심요약 추가해줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "sections": ["핵심요약"],
+      "mode": "append",
+      "position": "start",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론 추가해줘"
+출력:
+{{
+  "slots": {{
+    "custom_config": {{
+      "sections": ["결론"],
+      "mode": "append",
+      "position": "end",
+      "style": "detailed",
+      "base_template": "default"
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}

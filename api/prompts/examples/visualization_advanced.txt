@@ -1,0 +1,221 @@
+입력: "결론 차트만 없애줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "section",
+          "mode": "include",
+          "sections": ["결론"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론만 남기고 차트 다 없애줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "section",
+          "mode": "exclude",
+          "sections": ["결론"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "차트 다 없애줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "section",
+          "mode": "all",
+          "sections": []
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "텍스트만으로 만들어줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "image",
+          "target": "section",
+          "mode": "all",
+          "sections": []
+        }},
+        {{
+          "type": "chart",
+          "target": "section",
+          "mode": "all",
+          "sections": []
+        }},
+        {{
+          "type": "table",
+          "target": "section",
+          "mode": "all",
+          "sections": []
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "이미지 두 개 넣어줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "image",
+          "section": null
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "표는 분석 기간 및 범위에 있는 것만 유지하고 나머지 표들은 모두 제거해줘. 차트는 상품별 주문 수량 비중 차트만 제거해줘."
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "table",
+          "target": "section",
+          "mode": "exclude",
+          "sections": ["분석 기간 및 범위"]
+        }},
+        {{
+          "type": "chart",
+          "target": "title",
+          "titles": ["상품별 주문 수량 비중"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론에 이미지 추가해줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "image",
+          "section": "결론"
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "마지막 섹션에 주제 관련 이미지 넣어줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "image",
+          "section": null
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "차트 다 없애고 결론에만 이미지 넣어줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "section",
+          "mode": "all",
+          "sections": []
+        }}
+      ],
+      "add_types": [
+        {{
+          "type": "image",
+          "section": "결론"
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "분석 섹션에 표 하나 추가해줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "table",
+          "section": "분석"
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "주제에 알맞은 이미지 하나 추가해줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "image",
+          "section": null
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}

@@ -1,0 +1,83 @@
+### 3. custom_config (커스텀 설정)
+- 사용자가 섹션/스타일을 명시했을 때만 채움
+- 필드:
+  - sections: 섹션 목록 (예: ["인사이트", "결론"])
+  - mode: "replace" (교체) 또는 "append" (추가)
+  - position: 섹션 위치 지정 (dict 형태)
+  - style: "summary" (요약) 또는 "detailed" (상세)
+  - base_template: {template_values}
+  - special_instructions: 특별 지시사항 (예: "텍스트만", "차트 제외")
+  - length: 분량 설정 (아래 length 슬롯 참조)
+
+#### length (분량 설정):
+사용자가 분량을 언급했을 때만 채움. 3가지 scope 지원:
+
+전체 단위 (scope: "global"):
+- "짧게 만들어줘" → {{"scope": "global", "style": "summary"}}
+- "자세하게 만들어줘" → {{"scope": "global", "style": "detailed"}}
+- "500자 내외로 만들어줘" → {{"scope": "global", "max_chars": 500}}
+- "섹션당 2문단으로 만들어줘" → {{"scope": "global", "paragraphs_per_section": 2}}
+
+섹션 단위 (scope: "section"):
+- "결론만 500자 이상으로 적어줘" → {{"scope": "section", "section_lengths": [{{"target": "결론", "min_chars": 500}}]}}
+
+혼합 (scope: "mixed") - 전체 기준 + 섹션 오버라이드:
+- "결론은 3문단, 나머지는 1문단으로" → {{"scope": "mixed", "paragraphs_per_section": 1, "section_lengths": [{{"target": "결론", "paragraphs": 3}}]}}
+- "짧게 만들되 결론은 500자 이상" → {{"scope": "mixed", "style": "summary", "section_lengths": [{{"target": "결론", "min_chars": 500}}]}}
+
+필드 설명:
+- scope: "global" | "section" | "mixed"
+- style: "summary" | "standard" | "detailed" (선택)
+- max_chars: 전체 최대 글자수 (선택)
+- paragraphs_per_section: 섹션당 문단 수 (선택)
+- section_lengths: 섹션별 분량 오버라이드 리스트 (선택)
+  - target: 섹션명
+  - min_chars: 최소 글자수 (선택)
+  - max_chars: 최대 글자수 (선택)
+  - paragraphs: 문단 수 (선택)
+
+#### mode 결정 규칙:
+- "~만 넣어서", "~만 포함해서", "~만으로", "~만 작성" → mode: "replace"
+  - 예: "결론만 넣어서" → mode: "replace", sections: ["결론"]
+  - 예: "인사이트만 포함해서" → mode: "replace", sections: ["인사이트"]
+- "~추가해서", "~더 넣어서", "~도 포함해서" → mode: "append"
+  - 예: "결론 추가해서" → mode: "append", sections: ["결론"]
+  - 예: "인사이트도 넣어서" → mode: "append", sections: ["인사이트"]
+- 명시 없으면 기본값: "append"
+
+#### position 결정 규칙 (확장 구조):
+position은 문자열 또는 객체 형태로 반환하며, 다음 우선순위를 따름:
+
+우선순위 1. 사용자가 위치를 명시한 경우 (최우선)
+- "제일 앞", "맨 앞", "처음", "첫 번째" → "start"
+- "제일 뒤", "맨 뒤", "마지막", "끝" → "end"
+- "~뒤에", "~다음에", "~이후에" → "after", anchor: "섹션명"
+- "~앞에", "~전에", "~이전에" → "before", anchor: "섹션명"
+- "N번째", "N번째 위치" → "index", index: N-1 (0부터 시작)
+
+예시:
+- "핵심요약을 제일 앞에" → "start"
+- "결론 뒤에 인사이트 추가" → "after", anchor: "결론"
+- "2번째에 요약 넣어줘" → "index", index: 1
+
+우선순위 2. 사용자가 위치를 명시하지 않은 경우 (LLM 자동 판단)
+섹션 이름과 일반적인 보고서 구조를 고려하여 적절한 위치 자동 결정:
+
+자동 판단 규칙:
+- "핵심요약", "요약", "개요", "배경", "서론" → "start" (보고서 앞부분)
+- "결론", "제언", "권고사항", "향후계획" → "end" (보고서 뒷부분)
+- "인사이트", "시사점", "함의" → "after", anchor: "상세분석" 또는 "분석" (분석 뒤가 자연스러움)
+- "리스크분석", "위험요소" → "before", anchor: "결론" (결론 앞이 자연스러움)
+- 판단 불가능한 경우 → "end" (기본값)
+
+예시:
+- "핵심요약 추가해줘" (위치 미명시) → "start"
+- "인사이트 추가해줘" (위치 미명시) → "after", anchor: "상세분석"
+- "결론 추가해줘" (위치 미명시) → "end"
+
+반환 형식:
+- 단순 위치: "start" | "end"
+- anchor 필요: "after" | "before", anchor: "섹션명"
+- 인덱스: "index", index: N
+
+위치 명시 없고 자동 판단도 불가능하면 null (기본값 end 사용)

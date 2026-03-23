@@ -1,0 +1,191 @@
+입력: "결론에 사진 하나 넣어줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "image",
+          "section": "결론"
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "분석 섹션에 막대 차트 추가해줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "chart",
+          "section": "분석"
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론을 제외한 차트 제거"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "section",
+          "mode": "exclude",
+          "sections": ["결론"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "분석 기간 및 범위에만 표를 두고 나머지 표는 다 없애줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "table",
+          "target": "section",
+          "mode": "exclude",
+          "sections": ["분석 기간 및 범위"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "차트는 사용자별 총 수량 비중은 빼줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "title",
+          "titles": ["사용자별 총 수량 비중"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "분석 기간 및 범위에만 표를 두고 나머지 표는 다 없애줘. 차트는 사용자별 총 수량 비중은 빼줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "table",
+          "target": "section",
+          "mode": "exclude",
+          "sections": ["분석 기간 및 범위"]
+        }},
+        {{
+          "type": "chart",
+          "target": "title",
+          "titles": ["사용자별 총 수량 비중"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "결론에만 차트 남기고 다 없애줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "section",
+          "mode": "exclude",
+          "sections": ["결론"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "사용자별 총 수량 비중 차트 빼줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "title",
+          "titles": ["사용자별 총 수량 비중"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "월별 매출 추이 표 제거해줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "table",
+          "target": "title",
+          "titles": ["월별 매출 추이"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "상위 10개 제품 차트랑 지역별 분포 표 없애줘"
+출력:
+{{
+  "slots": {{
+    "visualization_changes": {{
+      "remove_types": [
+        {{
+          "type": "chart",
+          "target": "title",
+          "titles": ["상위 10개 제품"]
+        }},
+        {{
+          "type": "table",
+          "target": "title",
+          "titles": ["지역별 분포"]
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}

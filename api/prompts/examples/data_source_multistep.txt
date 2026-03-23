@@ -1,0 +1,101 @@
+입력: "해커뉴스 인기글 1위 상세 보고서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [
+      {{"tool": "get_hn_top_stories", "params": {{"limit": 5}}, "extract": "stories[0].id"}},
+      {{"tool": "get_hn_item_detail", "params": {{"item_id": "{{step1.extract}}", "include_comments": true}}}}
+    ],
+    "topic": "해커뉴스 인기글 1위 상세 보고서"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "해커뉴스 탑 스토리 상세 분석 보고서"
+출력:
+{{
+  "slots": {{
+    "data_source": [
+      {{"tool": "get_hn_top_stories", "params": {{"limit": 5}}, "extract": "stories[0].id"}},
+      {{"tool": "get_hn_item_detail", "params": {{"item_id": "{{step1.extract}}", "include_comments": true}}}}
+    ],
+    "topic": "해커뉴스 탑 스토리 상세 분석 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "피카츄 보고서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [
+      {{"tool": "get_pokemon_detail", "params": {{"name_or_id": "pikachu"}}}},
+      {{"tool": "get_pokemon_species", "params": {{"name_or_id": "pikachu"}}}}
+    ],
+    "topic": "피카츄 보고서",
+    "report_type": "document"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "불타입 포켓몬 분석 보고서"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_pokemon_list", "params": {{"type": "fire"}}}}],
+    "topic": "불타입 포켓몬 분석 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "해리포터 보고서 작성해줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [
+      {{"tool": "search_books", "params": {{"q": "harry potter"}}}},
+      {{"tool": "get_book_detail", "params": {{"work_id": "OL82563W"}}}}
+    ],
+    "topic": "해리포터 보고서",
+    "report_type": "document"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "인기 도서 보고서 만들어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "search_books", "params": {{"q": "popular", "sort": "rating"}}}}],
+    "topic": "인기 도서 보고서",
+    "report_type": "analytical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "할일 보고서를 만들고 결론에 표도 넣어줘"
+출력:
+{{
+  "slots": {{
+    "data_source": [{{"tool": "get_todos", "params": {{}}}}],
+    "topic": "할일 보고서",
+    "visualization_changes": {{
+      "add_types": [
+        {{
+          "type": "table",
+          "section": "결론"
+        }}
+      ]
+    }}
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}

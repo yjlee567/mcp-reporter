@@ -1,0 +1,48 @@
+아래 데이터를 기반으로 보고서의 전체 구조(섹션 목록)만 생성해주세요.
+각 섹션의 내용(content, elements)은 작성하지 마세요.
+
+데이터:
+{data}
+
+보고서 제목: {title}
+템플릿: {template_name}
+보고서 유형: {report_type}
+
+섹션별 작성 가이드:
+{section_guides}
+
+## 섹션 구성 규칙
+
+### 섹션 가이드가 있는 경우 (analytical 등)
+- 템플릿에 정의된 섹션 구조를 반드시 따르세요
+
+### 섹션 가이드가 없는 경우 (document 등)
+- 주제와 데이터를 분석하여 적절한 섹션(level 1)을 자유롭게 구성하세요
+- 분석형 템플릿의 섹션("개요", "핵심 요약", "상세 분석" 등)을 사용하지 마세요
+- 주제의 특성에 맞는 자연스러운 장(chapter) 구조를 만드세요
+- 3~6개의 level 1 섹션을 생성하세요
+
+## 응답 형식 (반드시 JSON만 출력)
+
+{{
+  "title": "보고서 제목 (보고서/리포트/report 같은 문서 유형 단어를 포함하지 마세요)",
+  "sections": [
+    {{
+      "heading": "섹션 제목",
+      "level": 1,
+      "description": "이 섹션에서 다룰 내용 요약 (1~2문장)"
+    }}
+  ],
+  "metadata": {{
+    "created_at": "YYYY-MM-DD",
+    "source": "데이터 출처",
+    "data_count": 0,
+    "summary": "보고서 전체 요약 (1~2문장)"
+  }}
+}}
+
+주의사항:
+- 순수 JSON만 반환하세요 (마크다운 코드블록 없이)
+- content, elements, tables, charts, children 필드는 포함하지 마세요
+- 각 섹션의 heading, level, description만 포함하세요
+- 보고서 유형이 "document"인 경우에도 level 1 섹션만 나열하세요 (하위 섹션은 개별 생성 단계에서 추가됩니다)

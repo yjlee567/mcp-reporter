@@ -1,0 +1,19 @@
+입력: "default" (템플릿 선택 대기 중)
+출력:
+{{
+  "slots": {{
+    "template": "default"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
+
+입력: "technical" (템플릿 선택 대기 중)
+출력:
+{{
+  "slots": {{
+    "template": "technical"
+  }},
+  "intent": "generate",
+  "needs_clarification": false
+}}
